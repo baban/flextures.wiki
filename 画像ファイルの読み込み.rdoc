@@ -21,7 +21,7 @@ FactoryFilterの機能を利用して、読み込みを行う
 画像のファイル名と、そのファイルの中身を格納するcontentというフィールドが存在するので
 ファイル名からcontentフィールドへ値を挿入するには次のように記述する
 
- # 画像を読み出し
+ # 画像を読み出し
  Flextures::Factory.define :upload_images do |f|
    filename = f.name
    f.name = (Rails.root + f.name).to_s
