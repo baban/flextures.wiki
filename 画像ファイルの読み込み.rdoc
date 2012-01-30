@@ -23,8 +23,9 @@ FactoryFilterの機能を利用して、読み込みを行う
 
  # 画像を読み出し
  Flextures::Factory.define :upload_images do |f|
-   filename = f.name
-   f.name = (Rails.root + f.name).to_s
-   f.content = ActiveSupport::Base64.encode64(IO.read("#{filename}")).gsub(/^/, "    ")
+   filename = Rails.root.to_path + "/app/assets/images/" + f.name
+   f.name = f.name
+   f.content = IO.read("#{filename}")
  end
+
 
