@@ -1,0 +1,60 @@
+userは最初に２つのアイテム(items)テーブルを持っているというデータを自動で作成する
+
+まずは次の様にusersとitemsテーブルを作成する
+
+db/migrate/20110516035555_create_users.rb
+
+ class CreateUsers < ActiveRecord::Migration
+   def self.up
+     create_table :users do |t|
+       t.string   :name,           default: "", null: false
+       t.integer  :sex,            default: 0,  null: false
+       t.integer  :level,          default: 1,  null: false
+       t.integer  :exp,            default: 0,  null: false
+       t.integer  :guild_id,       default: 0,  null: false
+       t.integer  :hp,             default: 0,  null: false
+       t.integer  :mp,             default: 0,  null: false
+       t.integer  :attack,         default: 1,  null: false
+       t.integer  :defence,        default: 1,  null: false
+       t.timestamps
+     end
+   end
+   def self.down
+     drop_table :users
+   end
+ end
+
+db/migrate/20110516035565_create_items.rb
+
+ class CreateItems < ActiveRecord::Migration
+   def self.up
+     create_table :items do |t|
+       t.integer  :user_id,        null: false
+       t.integer  :master_item_id, null: false
+       t.integer  :count,          default: 0, null: false
+       t.integer  :used_count,     default: 0, null: false
+       t.timestamps
+     end
+   end
+   def self.down
+     drop_table :items
+   end
+ end
+
+次にデータを挿入するfactoryを記述する
+名前の自動生成にはfakerを利用する
+
+config/flextures.factory.rb
+
+ require 'faker'
+ Flextures::Factory.define :users do |f|
+   f.name= Faker::Name.name if !f.name  # ランダムで名前を生成(ただしUS仕様
+   f.sex= [0,1].shuffle.first if !f.sex # 性別を設定
+   f.items<< [ Item.new( master_item_id: 1, count: 5 ), Item.new( master_item_id: 2, count: 3 ) ]
+ end
+
+これでusersに１件データを追加して、そのユーザーに２件のデータをもたせられる
+
+あとは作りたいユーザーの件数だけusers.csvに行だけを追加して次のコマンドを実行してデータをロードする
+
+ rake db:flextures:load
