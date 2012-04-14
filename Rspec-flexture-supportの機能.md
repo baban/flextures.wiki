@@ -1,0 +1,1 @@
+RSpec中からflexturesの機能をfixtureの様に呼び出すことができる
