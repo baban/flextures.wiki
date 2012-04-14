@@ -3,6 +3,7 @@
 * [[rakeコマンドオプション]]
 * [[設定ファイルの書式について]]
 * [[FactoryFilterについて]]
+* [[RSpec Flexture Supportの機能]]
 
 == 使い方 
 * [[Has manyな感じのデータの精製方法]]
