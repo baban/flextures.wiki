@@ -1,4 +1,3 @@
-
  option  | description
  --------|------------------------------------
  TABLE   | テーブル名を指定
@@ -13,4 +12,4 @@
 
 テーブル名、モデル名のオプションは、複数のテーブル名をカンマ区切りで指定できます
 
- rake db:flextures:dump T=users,items
+    rake db:flextures:dump T=users,items
