@@ -4,12 +4,18 @@
  MODEL   | モデル名を指定
  DIR     | ディレクトリ名を指定
  FIXTUES | ファイル名前を指定
- FORMAT  | csvとyamlどちらで出力するかを指定
+ FILE    | ファイル名前を指定(FIXTURESと同じ)
  T       | テーブル名を指定(TABlEのエイリアス)
  M       | モデル名を指定(MODELのエイリアス)
  D       | ディレクトリ名を指定(DIRのエイリアス)
- F       | ファイル名前を指定(FIXTURESのエイリアス)
+ F       | ファイル名前を指定(FILEのエイリアス)
 
 テーブル名、モデル名のオプションは、複数のテーブル名をカンマ区切りで指定できます
 
     rake db:flextures:dump T=users,items
+
+出力するファイルとテーブルの名前を切り替えたい場合はFILEオプションでファイル名を指定してやることで出来ます
+
+    rake db:flextures:dump T=users F=users2 # users2.csvを出力
+
+
