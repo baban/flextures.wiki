@@ -5,7 +5,6 @@
 
 * [[rakeコマンドオプション]]
 * [[Unit Test Supportの説明]]
-* [[RSpec Flexture Supportの機能]]
 * [[FactoryFilterについて]]
 * [[設定ファイルの書式について]]
 * [[階差ロード機能の説明]]
