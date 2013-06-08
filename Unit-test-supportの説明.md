@@ -18,4 +18,12 @@ Rspecの場合は通常のfixtureと同じようにflexturesの関数名でデ�
  describe ItemShopController do
   flextures :items, :users => "itmshop/users" # load "itemshop/users.csv"
 ```
+読み込みにはオプションを指定できます
+方法は、flexturesメソッドの第１引数にハッシュとしてオプションを引き渡すだけです
+次の例では、FactoryFilterの適応をしないでデータのロードを行っています
+
+```ruby
+ describe ItemShopController do
+  flextures( { unfilter: true }, :users )
+```
 
