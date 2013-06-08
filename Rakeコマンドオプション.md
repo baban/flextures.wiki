@@ -22,7 +22,7 @@ CSVではなくYAMLでデータを出力したい場合はFORMATオプション�
 
     rake db:flextures:dump T=users FORMAT=yml # users.ymlを出力
 
-その他のオプションは次様になっています
+その他のオプションは次の様になっています
 
  option  | description
  --------|------------------------------------
@@ -47,5 +47,4 @@ OPTIONで設定できる値は以下の様になっています
  stair    | 階差ロード機能を使用します
  sillent  | エラーメッセージなどの表示を抑制します
  unfilter | FactoryFilterを使用しないようにします
- 
 
