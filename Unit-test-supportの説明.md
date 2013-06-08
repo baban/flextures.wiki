@@ -117,7 +117,24 @@ spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探�
 
 ```ruby
  describe Monster do
-  flextures( { models:"monsters", method:"attack" }, :users )
+  flextures( { models:"monsters", method:"attack", stair: true }, :users )
 ```
 
+### minus オプションについて
 
+例えば、データの作成日を毎回今日にしたいという場合、CSVファイルに既に登録されているデータは邪魔です
+この様に指定すると、読み込んだCSVファイルから　created_at,updated_at　のデータを削除してデータを読み込みます
+
+```ruby
+ describe Monster do
+  flextures( { minus:[:created_at,:updated_at], silent: true }, :users )
+```
+
+### unfilter オプションについて
+
+unfilterオプションをONにすると、FactoryFilterの機能を停止して読み込みを行います
+
+```ruby
+ describe Monster do
+  flextures( { unfilter: true }, :users )
+```
