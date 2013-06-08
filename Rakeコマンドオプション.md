@@ -1,3 +1,28 @@
+flexturesはデータをCSVかYAMLとしてloadやdumpを行います
+実行をするコマンドはそれぞれ次の様になっています
+
+    rake db:flextures:load
+    rake db:flextures:dump
+
+実行するとすべてのテーブルに対してデータのロードやダンプを行いますが
+オプションを指定することで出力するテーブルのデータを指定出来ます
+
+    rake db:flextures:load TABLE=users
+    rake db:flextures:dump MODEL=User
+
+テーブル名、モデル名のオプションは、複数のテーブル名をカンマ区切りで指定できます
+
+    rake db:flextures:dump T=users,items # TはTABLEオプションのエイリアス 
+    rake db:flextures:load T=users,items
+
+出力するファイルとテーブルの名前を切り替えたい場合はFILEオプションでファイル名を指定してやることで出来ます
+
+    rake db:flextures:dump T=users FILE=users2 # users2.csvを出力
+
+CSVではなくYAMLでデータを出力したい場合はFORMATオプションを指定します
+
+    rake db:flextures:dump T=users FORMAT=yml # users.ymlを出力
+
  option  | description
  --------|------------------------------------
  TABLE   | テーブル名を指定
@@ -13,14 +38,6 @@
  M       | モデル名を指定(MODELのエイリアス)
  D       | ディレクトリ名を指定(DIRのエイリアス)
  F       | ファイル名前を指定(FILEのエイリアス)
-
-テーブル名、モデル名のオプションは、複数のテーブル名をカンマ区切りで指定できます
-
-    rake db:flextures:dump T=users,items
-
-出力するファイルとテーブルの名前を切り替えたい場合はFILEオプションでファイル名を指定してやることで出来ます
-
-    rake db:flextures:dump T=users F=users2 # users2.csvを出力
 
 OPTIONで設定できる値は以下の様になっています
 
