@@ -90,3 +90,34 @@ fixtureは読み込むデータのディレクトリを指定可能です 
  describe ItemShopController do
   flextures( { dir:"itemshop" }, :users )
 ```
+
+ただしMVCのフレームワーク上の開発の場合、テストデータを分けたいというのは
+
+特定のモデルのメソッドやコントローラー上の挙動の場合が多いので、見分けやすいように置き場所やオプション名とを特別に設定しています
+
+次の様に、コントローラー名とアクション名を引数として渡してやると
+spec/fixtures/ 以下の controllers/itemshop/buy 以下にある users.csv を探します
+
+```ruby
+ describe ItemShopController do
+  flextures( { controller:"itemshop", action:"buy" }, :users )
+```
+
+アクション名は特に指定は必要なく、コントローラー名だけの指定でも動作します
+その場合は controllers/itemshop/ 以下にあるファイルが探索されます
+
+このオプションと[階差ロード機能](階差ロード機能の説明)を使うことで
+特別なデータが必要なテーブルだけ、決まった場所のディレクトリにファイルを設置して
+テストを行う事ができるようになります
+
+ちなみに、モデルの場合は以下の様な書式です
+この場合は
+spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探します
+(methodは省略できます)
+
+```ruby
+ describe Monster do
+  flextures( { models:"monsters", method:"attack" }, :users )
+```
+
+
