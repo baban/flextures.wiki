@@ -7,6 +7,7 @@
 * [[RSpec Flexture Supportの機能]]
 * [[FactoryFilterについて]]
 * [[設定ファイルの書式について]]
+* [[階差ロード機能の説明]]
 
 == TIPS 
 * [[Has manyな感じのデータの精製方法]]
