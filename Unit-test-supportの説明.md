@@ -1,6 +1,7 @@
 # Unit test supportの説明
 
 flexturesはRspecやShoulda等のユニットテストツールから、データを呼び出すための関数を用意しています
+(minitestは将来対応予定)
 
 ## Rspecの場合
 
@@ -18,6 +19,14 @@ Rspecの場合は通常のfixtureと同じようにflexturesの名前でデー�
  describe ItemShopController do
   flextures :items, :users => "itmshop/users" # load "itemshop/users.csv"
 ```
+
+「all」という値を渡してやると、読み込めるすべてのfixtureのデータを読み込んでくれます 
+
+```ruby
+ describe ItemShopController do
+  flextures :all
+```
+
 読み込みにはオプションを指定できます
 方法は、flexturesメソッドの第１引数にハッシュとしてオプションを引き渡すだけです
 次の例では、FactoryFilterの適応をしないでデータのロードをうオプションを引き渡しています
@@ -61,5 +70,13 @@ flextures_set_options( cache: true )
 ```
 とテストの中に記述すればまとめて指定出来ますので
 
+## Shoulda Support
 
+shouldaを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
+ただしcontextの内側に書かないと現在は呼び出しできません
 
+```ruby
+class LoadTest < Test::Unit::TestCase
+  context "context" do
+    flextures :users
+```
