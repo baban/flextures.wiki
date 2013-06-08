@@ -4,9 +4,9 @@
 == 詳細
 
 * [[rakeコマンドオプション]]
-* [[設定ファイルの書式について]]
-* [[FactoryFilterについて]]
 * [[RSpec Flexture Supportの機能]]
+* [[FactoryFilterについて]]
+* [[設定ファイルの書式について]]
 
 == TIPS 
 * [[Has manyな感じのデータの精製方法]]
