@@ -5,6 +5,7 @@
  DIR     | ディレクトリ名を指定
  FIXTUES | ファイル名前を指定
  FILE    | ファイル名前を指定(FIXTURESと同じ)
+ OPTION  | その他のオプション(オプションは後述します)
  T       | テーブル名を指定(TABlEのエイリアス)
  M       | モデル名を指定(MODELのエイリアス)
  D       | ディレクトリ名を指定(DIRのエイリアス)
@@ -18,4 +19,12 @@
 
     rake db:flextures:dump T=users F=users2 # users2.csvを出力
 
+OPTIONで設定できる値は以下の様になっています
+
+ option   | description
+ ---------|------------------------------------
+ stair    | 階差ロード機能を使用します
+ sillent  | エラーメッセージなどの表示を抑制します
+ unfilter | FactoryFilterを使用しないようにします
+ 
 
