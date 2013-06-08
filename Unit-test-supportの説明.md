@@ -47,6 +47,15 @@ class LoadTest < Test::Unit::TestCase
     flextures :users
 ```
 
+## その他の関数
+
+fixtures関数以外に、テスト向けに以下の関数が設定されています
+
+ method name                    | description
+ -------------------------------|--------------------
+ flextures_delete(table_names)  | データを空にしたいテーブルの一覧
+ flextures_set_options(options) | オプションの設定をコンテキストごとにまとめて設定します
+
 ## オプションについて
 
 現在は以下の様なオプションを引き渡すことができます
@@ -128,6 +137,16 @@ spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探�
 ```ruby
  describe Monster do
   flextures( { minus:[:created_at,:updated_at], silent: true }, :users )
+```
+
+### strict オプションについて
+
+strictオプションをONにすると、データの加工やnullのデータの補完などを一切行わないで
+読み込みエラーが起きたときはそのままエラーをraiseします
+
+```ruby
+ describe Monster do
+  flextures( { strict: true }, :users )
 ```
 
 ### unfilter オプションについて
