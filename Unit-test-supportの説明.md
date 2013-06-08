@@ -36,6 +36,17 @@ Rspecの場合は通常のfixtureと同じようにflexturesの名前でデー�
   flextures( { unfilter: true }, :users )
 ```
 
+## Shoulda Support
+
+shouldaを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
+ただしcontextの内側に書かないと現在は呼び出しできません
+
+```ruby
+class LoadTest < Test::Unit::TestCase
+  context "context" do
+    flextures :users
+```
+
 ## オプションについて
 
 現在は以下の様なオプションを引き渡すことができます
@@ -70,13 +81,12 @@ flextures_set_options( cache: true )
 ```
 とテストの中に記述すればまとめて指定出来ますので
 
-## Shoulda Support
+### ディレクトリ指定について
 
-shouldaを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
-ただしcontextの内側に書かないと現在は呼び出しできません
+fixtureは読み込むデータのディレクトリを指定可能です 
+例えば以下の様に指定をすれば　spec/fixtures 以下の users.csv ではなく 　spec/fixtures/itemshop 以下の users.csv を読み出します
 
 ```ruby
-class LoadTest < Test::Unit::TestCase
-  context "context" do
-    flextures :users
+ describe ItemShopController do
+  flextures( { dir:"itemshop" }, :users )
 ```
