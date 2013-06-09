@@ -1,3 +1,5 @@
+Document is now translating please wait....
+
 # Factoryfilterについて
 
 データをload、dumpを行う直前にデータを加工したい場合
