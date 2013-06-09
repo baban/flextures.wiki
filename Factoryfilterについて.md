@@ -1,3 +1,7 @@
+# Factoryfilterについて
+
+## FactoryLoadFilter
+
 factory filter で使用するフィルタは
 「config/flextures.factory.rb」に記述を行う
 
@@ -10,6 +14,8 @@ factory filter で使用するフィルタは
  2        | 読込か書き込みかを引数で調べる。現在のバージョンでは「:load」のみ
  3        | 読み込んだファイルのファイル名
  4        | 読み込んだファイルの拡張子(:csv　または :yml　)
+
+## FactoryDumpFilter
 
 Dump時には、以下の様な書式で、ダンプするデータを加工する事が可能
 この場合は、usersテーブルのencrypted_passwordカラムの値を加工して吐き出している
