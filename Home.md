@@ -1,10 +1,7 @@
 * [[日本語ドキュメント]]
 
-## Tutorial
-* [[How to use]]
-
-## 詳細
-
+## English Document
+* [[Getting Started]]
 * [[rake command option]]
 * [[UnitTestSupport]]
 * [[FactoryFilter]]
