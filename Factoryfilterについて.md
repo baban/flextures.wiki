@@ -46,11 +46,15 @@ end
 factory filter は dump のためのフィルタも提供しており
 Dump時には、以下の様な書式で、ダンプするデータを加工する事が可能です
 
-次の例は、パスワードを格納したカラムをエンコードしてダンプします
+```ruby
+Flextures::DumpFilter.define :users, {
+  :encrypted_password => lambda { |v| Base64.encode64(v) }
+}
+```
+
+データを加工したいテーブルの名、加工したいカラム名と処理を記述したラムダをハッシュで引き渡します
+
+上の例は、パスワードを格納したカラムをエンコードしてダンプします
 何らかの原因でデータの読み出し時に結果が変わってしまう場合
 基本的にはBase64エンコードでバイナリにして吐き出して、ロード時にデコードしなおせば、吐き出せないデータはまずないので
 これが安全策です
-
-    Flextures::DumpFilter.define :users, {
-      :encrypted_password => lambda { |v| Base64.encode64(v) }
-    }
