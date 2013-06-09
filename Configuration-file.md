@@ -1,3 +1,5 @@
+Document is now translating please wait....
+
 設定ファイルはrailsプロジェクトの「config/flextures.config.rb」に記述を行います
 
 ```ruby
