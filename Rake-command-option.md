@@ -1,3 +1,5 @@
+Document is now translating please wait....
+
 flexturesはデータをCSVかYAMLとしてloadやdumpを行います
 実行をするコマンドはそれぞれ次の様になっています
 
