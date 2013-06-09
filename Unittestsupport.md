@@ -1,3 +1,5 @@
+Document is now translating please wait....
+
 # Unit test supportの説明
 
 flexturesはRspecやShoulda等のユニットテストツールから、データを呼び出すための関数を用意しています
