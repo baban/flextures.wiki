@@ -1,4 +1,4 @@
-* [[日本語ドキュメント]]
+* [日本語ドキュメント(Japanese Document)](日本語ドキュメント)
 
 ## English Document
 * [[Getting Started]]
