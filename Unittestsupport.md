@@ -5,33 +5,35 @@ Document is now translating please wait....
 flextures can call in unit test tools, RSpec, Should
 (minitest is not support now)
 
-## Rspec
+## RSpec
 
-Rspecの場合は通常のfixtureと同じようにflexturesの名前でデータを読み出すことが出来ます
+When you use flextures in RSpec, using like 'fixtures' function
+For example, under sample load users.csv and items.csv to database 
 
 ```ruby
  describe ItemShopController do
   flextures :users, :items
 ```
 
-何らかの事情で、テーブル名と違うファイル名であったり、違うディレクトリへの設置を行いたい場合は
-ハッシュの引数で渡してやることで、テーブル名とファイル名を指定する事が出来ます
+if you want to change fixtures file name.
+Hash style format can load another file name.
 
 ```ruby
  describe ItemShopController do
   flextures :items, :users => "itmshop/users" # load "itemshop/users.csv"
 ```
 
-「all」という値を渡してやると、読み込めるすべてのfixtureのデータを読み込んでくれます 
+'fixtures :all' load all fixtures data
 
 ```ruby
  describe ItemShopController do
   flextures :all
 ```
 
-読み込みにはオプションを指定できます
-方法は、flexturesメソッドの第１引数にハッシュとしてオプションを引き渡すだけです
-次の例では、FactoryFilterの適応をしないでデータのロードをうオプションを引き渡しています
+flextures function can set option.
+below sample set 'unfilter' option.
+
+'unfilter' option forbiddon FactoryFilter
 
 ```ruby
  describe ItemShopController do
