@@ -67,16 +67,15 @@ class LoadTest < Test::Unit::TestCase
  silent     | forbiddon error messages
  stair      | [階差ロード機能](階差ロード機能の説明)をONにします
  strict     | データのロード時に値の補完を自動で行わないでエラーをそのままraiseします
- unfilter   | FactoryFilterを適応しないでデータのロードを行います
+ unfilter   | forbiddon FactoryFilter
  controller | set fixtures file directory. directory is "controllers/:controller_name/"
  action     | set fixtures file directory. directory is "controllers/:controller_name/:action_name"
  model      | set fixtures file directory. directory is "models/:model_name"
  method     | set fixtures file directory. directory is "models/:model_name/:action_name"
 
-### ディレクトリ指定について
+### dir options
 
-fixtureは読み込むデータのディレクトリを指定可能です 
-例えば以下の様に指定をすれば　spec/fixtures 以下の users.csv ではなく 　spec/fixtures/itemshop 以下の users.csv を読み出します
+'dir' options can set fixture load directory
 
 ```ruby
  describe ItemShopController do
@@ -112,7 +111,7 @@ spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探�
   flextures( { models:"monsters", method:"attack", stair: true }, :users )
 ```
 
-### minus オプションについて
+### minus option
 
 例えば、データの作成日を毎回今日にしたいという場合、CSVファイルに既に登録されているデータは邪魔です
 この様に指定すると、読み込んだCSVファイルから　created_at,updated_at　のデータを削除してデータを読み込みます
@@ -122,7 +121,7 @@ spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探�
   flextures( { minus:[:created_at,:updated_at], silent: true }, :users )
 ```
 
-### strict オプションについて
+### strict option
 
 strictオプションをONにすると、データの加工やnullのデータの補完などを一切行わないで
 読み込みエラーが起きたときはそのままエラーをraiseします
@@ -134,7 +133,7 @@ strictオプションをONにすると、データの加工やnullのデータ�
 
 ### unfilter option
 
-unfilterオプションをONにすると、FactoryFilterの機能を停止して読み込みを行います
+unfilter option forbiddon FactoryFilter
 
 ```ruby
  describe Monster do
