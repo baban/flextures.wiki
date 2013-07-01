@@ -1,6 +1,6 @@
 Document is now translating please wait....
 
-# about Unit test support
+# About Unit test support
 
 flextures can call in unit test tools, RSpec, Should
 (minitest is not support now)
@@ -60,37 +60,18 @@ class LoadTest < Test::Unit::TestCase
 
 ## load options
 
-現在は以下の様なオプションを引き渡すことができます
-
  option     | description
  -----------|----------------------------------------------------------------------------------------
- cache      | テーブルに既にデータが入っている場合はそれを利用して再度のロードをしないでテストの実行速度を高速化します
- dir        | fixtureを読み込むディレクトリを指定出来ます
+ dir        | set fixtures file directory
  minus      | ここで指定されたカラムのデータは読み込む前に破棄されて、FactoryFilterやfixturesが保管したものが引き渡されます
- silent     | できるだけエラーメッセージを出力しないようにします
+ silent     | forbiddon error messages
  stair      | [階差ロード機能](階差ロード機能の説明)をONにします
  strict     | データのロード時に値の補完を自動で行わないでエラーをそのままraiseします
  unfilter   | FactoryFilterを適応しないでデータのロードを行います
- controller | "controllers/オプションで与えられたコントローラ名" のディレクトリからデータを探します
- action     | "controllers/コントローラ名/アクション名" のディレクトリからデータを探します
- model      | "models/モデル名" のディレクトリからデータを探します
- method     | "models/モデル名/アクション名" のディレクトリからデータを探します
-
-### cache オプションについて
-
-通常のActiveRecordで用意されているfixture関数はテストの実行速度を上げるために、できるだけ無駄なデータの読み込みをしないように工夫されています
-そのため、テストの内部でデータの挿入や更新を行なっても、その値が次のテストに引き継がれるという副作用があります
-
-flexturesの場合はその副作用を起こさないために、基本的にはデータをできるだけ更新するようにしています
-そのため逆にデータを読み出すだけで更新や挿入を行わない場合でもテーブルのデータを読みなおすので
-テストの実行速度が遅くなるという欠点を抱えていますが
-これは気になった頃にデータのロードしか行わないものにcacheオプションを加えていけば解決すると考えています
-まとめて指定する場合は
-
-```ruby
-flextures_set_options( cache: true )
-```
-とテストの中に記述すればまとめて指定出来ますので
+ controller | set fixtures file directory. directory is "controllers/:controller_name/"
+ action     | set fixtures file directory. directory is "controllers/:controller_name/:action_name"
+ model      | set fixtures file directory. directory is "models/:model_name"
+ method     | set fixtures file directory. directory is "models/:model_name/:action_name"
 
 ### ディレクトリ指定について
 
@@ -151,7 +132,7 @@ strictオプションをONにすると、データの加工やnullのデータ�
   flextures( { strict: true }, :users )
 ```
 
-### unfilter オプションについて
+### unfilter option
 
 unfilterオプションをONにすると、FactoryFilterの機能を停止して読み込みを行います
 
