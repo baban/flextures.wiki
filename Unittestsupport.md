@@ -1,11 +1,11 @@
 Document is now translating please wait....
 
-# Unit test supportの説明
+# about Unit test support
 
-flexturesはRspecやShoulda等のユニットテストツールから、データを呼び出すための関数を用意しています
-(minitestは将来対応予定)
+flextures can call in unit test tools, RSpec, Should
+(minitest is not support now)
 
-## Rspecの場合
+## Rspec
 
 Rspecの場合は通常のfixtureと同じようにflexturesの名前でデータを読み出すことが出来ます
 
