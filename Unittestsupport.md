@@ -42,8 +42,8 @@ below sample set 'unfilter' option.
 
 ## Shoulda Support
 
-shouldaを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
-ただしcontextの内側に書かないと現在は呼び出しできません
+When you use flextures in Shoulda, same Rspec
+but flextures function is callable only 'context' blocks
 
 ```ruby
 class LoadTest < Test::Unit::TestCase
@@ -51,16 +51,14 @@ class LoadTest < Test::Unit::TestCase
     flextures :users
 ```
 
-## その他の関数
-
-fixtures関数以外に、テスト向けに以下の関数が設定されています
+## other functions
 
  method name                    | description
  -------------------------------|--------------------
- flextures_delete(table_names)  | データを空にしたいテーブルの一覧
- flextures_set_options(options) | オプションの設定をコンテキストごとにまとめて設定します
+ flextures_delete(table_names)  | delete loaded datas
+ flextures_set_options(options) | set context's default option 
 
-## オプションについて
+## load options
 
 現在は以下の様なオプションを引き渡すことができます
 
