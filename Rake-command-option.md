@@ -16,31 +16,31 @@ if you want to dump many table datas, TABLE option can set canna(",") separated 
 
     rake db:flextures:dump T=users,items # T is TABLE options alias
 
-出力するファイルとテーブルの名前を切り替えたい場合はFILEオプションでファイル名を指定してやることで出来ます
+FILE option can set filename
 
-    rake db:flextures:dump T=users FILE=users2 # users2.csvを出力
+    rake db:flextures:dump T=users FILE=users2 # dump users2.csv
 
-CSVではなくYAMLでデータを出力したい場合はFORMATオプションを指定します
+if you want to change format CSV to YAML, use FORMAT option
 
-    rake db:flextures:dump T=users FORMAT=yml # users.ymlを出力
+    rake db:flextures:dump T=users FORMAT=yml # dump users.yml
 
-その他のオプションは次の様になっています
+other options ...
 
  option  | description
  --------|------------------------------------
- TABLE   | テーブル名を指定
- MODEL   | モデル名を指定
- DIR     | ディレクトリ名を指定
+ TABLE   | set table name
+ MODEL   | set model name
+ DIR     | set directory name
  FORMAT  | 入出力するファイルのタイプを設定します(csvかymlのみ受け付けます)
- FIXTUES | ファイル名前を指定
- FILE    | ファイル名前を指定(FIXTURESと同じ)
+ FIXTUES | set file name
+ FILE    | set file name(same FIXTURES option)
  OPTION  | その他のオプション(オプションは後述します)
  PLUS    | dump時に指定した名前のカラムを追加してdumpします 
  MINUS   | 指定した名前のカラムを削除してload、dumpを行います
- T       | テーブル名を指定(TABlEのエイリアス)
- M       | モデル名を指定(MODELのエイリアス)
- D       | ディレクトリ名を指定(DIRのエイリアス)
- F       | ファイル名前を指定(FILEのエイリアス)
+ T       | alias of TABlE option
+ M       | alias of MODEL option
+ D       | alias of DIR option
+ F       | alias of FILE option
 
 OPTIONで設定できる値は以下の様になっています
 
