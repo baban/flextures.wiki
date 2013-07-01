@@ -34,19 +34,19 @@ other options ...
  FORMAT  | 入出力するファイルのタイプを設定します(csvかymlのみ受け付けます)
  FIXTUES | set file name
  FILE    | set file name(same FIXTURES option)
- OPTION  | その他のオプション(オプションは後述します)
- PLUS    | dump時に指定した名前のカラムを追加してdumpします 
- MINUS   | 指定した名前のカラムを削除してload、dumpを行います
+ OPTION  | oteher options
+ PLUS    | add column name
+ MINUS   | load or dump columns delete
  T       | alias of TABlE option
  M       | alias of MODEL option
  D       | alias of DIR option
  F       | alias of FILE option
 
-OPTIONで設定できる値は以下の様になっています
+OPTION values
 
  option   | description
  ---------|------------------------------------
  stair    | [階差ロード機能](階差ロード機能の説明)を使用します
- sillent  | エラーメッセージなどの表示を抑制します
- unfilter | FactoryFilterを使用しないようにします
+ sillent  | error message delete
+ unfilter | forbiddon FactoryFilter
 
