@@ -82,20 +82,14 @@ class LoadTest < Test::Unit::TestCase
   flextures( { dir:"itemshop" }, :users )
 ```
 
-ただしMVCのフレームワーク上の開発の場合、テストデータを分けたいというのは
-
-特定のモデルのメソッドやコントローラー上の挙動の場合が多いので、見分けやすいように置き場所やオプション名とを特別に設定しています
-
-次の様に、コントローラー名とアクション名を引数として渡してやると
-spec/fixtures/ 以下の controllers/itemshop/buy 以下にある users.csv を探します
+but I recommend to use 'controller' or 'model', 'action', 'method' option
+'controller' and 'action' option serch 'controllers/:controller_name/:action_name' directory
+For example, under sample load 'controllers/itemshop/buy/users.csv' 
 
 ```ruby
  describe ItemShopController do
   flextures( { controller:"itemshop", action:"buy" }, :users )
 ```
-
-アクション名は特に指定は必要なく、コントローラー名だけの指定でも動作します
-その場合は controllers/itemshop/ 以下にあるファイルが探索されます
 
 このオプションと[階差ロード機能](階差ロード機能の説明)を使うことで
 特別なデータが必要なテーブルだけ、決まった場所のディレクトリにファイルを設置して
