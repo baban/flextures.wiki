@@ -91,12 +91,9 @@ For example, under sample load 'controllers/itemshop/buy/users.csv'
   flextures( { controller:"itemshop", action:"buy" }, :users )
 ```
 
-このオプションと[階差ロード機能](階差ロード機能の説明)を使うことで
-特別なデータが必要なテーブルだけ、決まった場所のディレクトリにファイルを設置して
-テストを行う事ができるようになります
+If you want to load fixture to use model test, you should use 'model' option
+below sample is loading 
 
-ちなみに、モデルの場合は以下の様な書式です
-この場合は
 spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探します
 (methodは省略できます)
 
@@ -104,6 +101,10 @@ spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探�
  describe Monster do
   flextures( { models:"monsters", method:"attack", stair: true }, :users )
 ```
+
+このオプションと[階差ロード機能](階差ロード機能の説明)を使うことで
+特別なデータが必要なテーブルだけ、決まった場所のディレクトリにファイルを設置して
+テストを行う事ができるようになります
 
 ### minus option
 
