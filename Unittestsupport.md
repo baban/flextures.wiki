@@ -105,8 +105,8 @@ Below exsample is loading "spec/fixtures/models/monster/attack/users.csv"
 
 ### minus option
 
-例えば、データの作成日を毎回今日にしたいという場合、CSVファイルに既に登録されているデータは邪魔です
-この様に指定すると、読み込んだCSVファイルから　created_at,updated_at　のデータを削除してデータを読み込みます
+This option delete CSV file's values
+In this case, created_at and updated_at columns value is deleted, and fill flextures default value (current time)
 
 ```ruby
  describe Monster do
