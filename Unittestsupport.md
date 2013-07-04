@@ -1,5 +1,3 @@
-Document is now translating please wait....
-
 # About Unit test support
 
 flextures can call in unit test tools, RSpec, Should
@@ -115,8 +113,8 @@ In this case, created_at and updated_at columns value is deleted, and fill flext
 
 ### strict option
 
-strictオプションをONにすると、データの加工やnullのデータの補完などを一切行わないで
-読み込みエラーが起きたときはそのままエラーをraiseします
+When this option is elabled, flextures don't complete column value, don't complete lack column data, and don't delete overflow column data
+(behavier like fixture function)
 
 ```ruby
  describe Monster do
