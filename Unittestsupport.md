@@ -42,7 +42,7 @@ below sample set 'unfilter' option.
 
 ## Shoulda Support
 
-When you use flextures in Shoulda, same Rspec
+When you want to use flextures in Shoulda, same Rspec
 but flextures function is callable only 'context' blocks
 
 ```ruby
@@ -92,10 +92,7 @@ For example, under sample load 'controllers/itemshop/buy/users.csv'
 ```
 
 If you want to load fixture to use model test, you should use 'model' option
-below sample is loading 
-
-spec/fixtures/ 以下の models/monster/attack 以下にある users.csv を探します
-(methodは省略できます)
+Below exsample is loading "spec/fixtures/models/monster/attack/users.csv"
 
 ```ruby
  describe Monster do
