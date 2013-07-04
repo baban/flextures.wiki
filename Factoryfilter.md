@@ -1,6 +1,6 @@
 Document is now translating please wait....
 
-# Factoryfilterについて
+# About Factoryfilter
 
 データをload、dumpを行う直前にデータを加工したい場合
 flexturesの内部で用意されているfactory filterの機能を使って解決することができます
