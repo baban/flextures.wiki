@@ -53,8 +53,4 @@ Flextures::DumpFilter.define :users, {
   :encrypted_password => lambda { |v| Base64.encode64(v) }
 }
 ```
-
-上の例は、パスワードを格納したカラムをエンコードしてダンプします
-何らかの原因でデータの読み出し時に結果が変わってしまう場合
-基本的にはBase64エンコードでバイナリにして吐き出して、ロード時にデコードしなおせば、吐き出せないデータはまずないので
-これが安全策です
+if you data dump is missed, almost problem is solved to translate Base64 ecode data.
