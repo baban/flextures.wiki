@@ -1,21 +1,21 @@
 Document is now translating please wait....
 
-設定ファイルはrailsプロジェクトの「config/flextures.config.rb」に記述を行います
+configuration file is written in "config/flextures.config.rb" 
 
 ```ruby
 module Flextures
-  # test/fixtures/ のフィクスチャを読み出したい場合は吐き出しディレクトリの値を上書きする
+  # data dump directory change "spec/fixtures/" to "test/fixtures/" 
   Config.fixture_load_directory = "test/fixtures/"
   Config.fixture_dump_directory = "test/fixtures/"
 end
 ```
 
-オプション               | 説明
+option                 | description
 -----------------------|------------------------
-fixture_load_directory | 読み込みディレクトリの変更
-fixture_dump_directory | 吐き出しディレクトリの変更
+fixture_load_directory | change data load directory(default "spec/fixtures/")
+fixture_dump_directory | change data dump directory(default "spec/fixtures/")
 init_all_tables        | rspecでfixture関数を実行時に、毎回テーブルの内容を空にするかを設定。デフォルトではfalse(無効)になっています         
-options                | 読み込み時のオプションをハッシュで指定します
+options                | other options
 table_load_order       | テーブルの読み込み順を指定します
 
 ### init_all_tables
