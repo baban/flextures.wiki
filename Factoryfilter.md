@@ -2,20 +2,24 @@ Document is now translating please wait....
 
 # About Factoryfilter
 
-データをload、dumpを行う直前にデータを加工したい場合
-flexturesの内部で用意されているfactory filterの機能を使って解決することができます
+When you want to translate and load data (or translate and dump data), factory filter is to solve this problem.
+
 factory filterは「config/flextures.factory.rb」に記述をして下さい
 
 ## FactoryLoadFilter
 
-この例は、ユーザーの最終ログイン日時を３日前に指定して読み込む記述の例です
-usersテーブルのデータを読み込む際に、登録されたフィルタが読み出されてデータを加工します
+factory filter is ruby DSL (defined "config/flextures.factory.rb").
+
+below sample, is translate and load users table data.
+
+users table's "last_login_date" column data set 3 day before time.
 
 ```ruby
 Flextures::Factory.define :users do |f| 
   f.last_login_date = 3.days.ago
 end
 ```
+
 
 通常はテーブルの名前からActiveRecordのモデル名を推測して紐付けを行いますが
 それが出来ない場合はdefineメソッドの第２引数にモデルを指定してやる事で、紐付けが可能です
