@@ -14,13 +14,13 @@ option                 | description
 -----------------------|------------------------
 fixture_load_directory | change data load directory(default "spec/fixtures/")
 fixture_dump_directory | change data dump directory(default "spec/fixtures/")
-init_all_tables        | rspecでfixture関数を実行時に、毎回テーブルの内容を空にするかを設定。デフォルトではfalse(無効)になっています         
+init_all_tables        | when you start flextures, before all table data clean?(default 'false')
 options                | other options
-table_load_order       | テーブルの読み込み順を指定します
+table_load_order       | high priority load table
 
 ### init_all_tables
 
-trueにすると、データの読み込みを開始する前に、すべてのテーブルのデータを削除します
+if this vale is 'true', all table data is truncated, before start flexture.
 
 ```ruby
 module Flextures
@@ -30,8 +30,8 @@ end
 
 ### options
 
-データのデフォルトの読み込み設定を指定することができます
-指定できるオプションは[Unit Test Supportの説明](Unit Test Supportの説明)で指定できるものと同じです
+flextures default load option.
+options is same as [Unit Test Supportの説明](Unit Test Supportの説明).
 
 ```ruby
 module Flextures
