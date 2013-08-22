@@ -4,8 +4,6 @@ Document is now translating please wait....
 
 When you want to translate and load data (or translate and dump data), factory filter is to solve this problem.
 
-factory filterは「config/flextures.factory.rb」に記述をして下さい
-
 ## FactoryLoadFilter
 
 factory filter is ruby DSL (defined "config/flextures.factory.rb").
@@ -44,16 +42,17 @@ end
 
 ## FactoryDumpFilter
 
-factory filter は dump のためのフィルタも提供しており
-Dump時には、以下の様な書式で、ダンプするデータを加工する事が可能です
+Factory dump filter translate dump data. 
+
+Dump filter is written in "config/flextures.factory.rb"
+
+below sample is password string to translate base64 encode.
 
 ```ruby
 Flextures::DumpFilter.define :users, {
   :encrypted_password => lambda { |v| Base64.encode64(v) }
 }
 ```
-
-データを加工したいテーブルの名、加工したいカラム名と処理を記述したラムダをハッシュで引き渡します
 
 上の例は、パスワードを格納したカラムをエンコードしてダンプします
 何らかの原因でデータの読み出し時に結果が変わってしまう場合
