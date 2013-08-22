@@ -9,9 +9,7 @@ factory filterは「config/flextures.factory.rb」に記述をして下さい
 ## FactoryLoadFilter
 
 factory filter is ruby DSL (defined "config/flextures.factory.rb").
-
 below sample, is translate and load users table data.
-
 users table's "last_login_date" column data set 3 day before time.
 
 ```ruby
@@ -20,10 +18,9 @@ Flextures::Factory.define :users do |f|
 end
 ```
 
-
-通常はテーブルの名前からActiveRecordのモデル名を推測して紐付けを行いますが
-それが出来ない場合はdefineメソッドの第２引数にモデルを指定してやる事で、紐付けが可能です
-データの読み込みが出来ないテーブルが出てきた場合は、大抵この引数の指定で解決可能です
+if you cannot load table data, first you should test Model binding argument set!
+Factory load filter second argument is used to bind ActiveRecord Model.
+Almost problem is solved this method.
 
 ```ruby
 Flextures::Factory.define :users, User do |f| 
@@ -31,21 +28,19 @@ Flextures::Factory.define :users, User do |f|
 end
 ```
 
-フィルタ本体のブロックは第２引数移行も受け取ることができます
+filter block can receive second, third argument
 
 ```ruby
-Flextures::Factory.define :users do |f,filename,extantion| 
+Flextures::Factory.define :users do |f,filename,extention| 
   f.last_login_date = 3.days.ago
 end
 ```
 
-受け取れる引数は以下のようになっています
-
  argument | description
  ---------|--------------------------------------------------------
- 1        | テーブル名
- 2        | 読み込んだファイルのファイル名
- 3        | 読み込んだファイルの拡張子(:csv　または :yml　)
+ 1        | table name
+ 2        | file name
+ 3        | file extention(:csv　or :yml)
 
 ## FactoryDumpFilter
 
