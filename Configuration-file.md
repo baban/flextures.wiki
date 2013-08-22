@@ -31,7 +31,7 @@ end
 ### options
 
 flextures default load option.
-options is same as [Unit Test Supportの説明](Unit Test Supportの説明).
+options is same as [Unittestsupport](Unittestsupport).
 
 ```ruby
 module Flextures
@@ -41,16 +41,29 @@ end
 
 ### table_load_order
 
-table_load_orderは読み込みたいテーブルの順番を配列で指定することが出来るオプションです
-通常テーブルの読み込む順が影響するようなことはないのですが
-factory filterから、他のテーブルのデータを参照する場合
-データがまだ読み込まれていないテーブルのデータを参照してしまう場合があるのでこのオプションはあります
-
-通常はマスターデータのテーブルだけ先に読み込むように設定をしていれば
-読み込むデータが存在しないような自体にはならないでしょう
+when you want to change table data load order,you use this option.
 
 ```ruby
 module Flextures
   Config.table_load_order = ["item_masters"]
 end
 ```
+almost case you should not set this value.
+but few case is important load order.
+
+for example, users table set factory load filter
+
+```ruby
+Flextures::Factory.define :users do |f|
+  [1,5,8].each do |item_id|
+    f.items<< Item.new( item_master_id: item_id ) 
+  end 
+end
+```
+
+This case is insert items table data, when filter load users table data.  
+so, after users table data is loaded, load items.csv(or yml) data id column value conflict!
+
+when you use factory load filter, you should attention to use ActiveRecord assosiation and master data load.
+
+loading order is important.
