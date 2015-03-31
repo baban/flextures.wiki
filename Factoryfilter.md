@@ -16,7 +16,8 @@ Flextures::Factory.define :users do |f|
 end
 ```
 
-if you cannot load table data, first you should test Model binding argument set!
+if you cannot load table data.
+At first, you should test Model binding argument set!
 Factory load filter second argument is used to bind ActiveRecord Model.
 Almost problem is solved this method.
 
