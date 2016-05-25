@@ -23,8 +23,8 @@ table_load_order       | high priority load table
 if this vale is 'true', all table data is truncated, before start flexture.
 
 ```ruby
-module Flextures
-  Config.init_all_tables = true
+Flextures::Configuration.configure do |config|
+  config.init_all_tables = true
 end
 ```
 
@@ -34,8 +34,8 @@ flextures default load option.
 options is same as [Unittestsupport](Unittestsupport).
 
 ```ruby
-module Flextures
-  Config.options = { cache: true }
+Flextures::Configuration.configure do |config|
+  config.options = { cache: true }
 end
 ```
 
@@ -44,8 +44,8 @@ end
 when you want to change table data load order,you use this option.
 
 ```ruby
-module Flextures
-  Config.table_load_order = ["item_masters"]
+Flextures::Configuration.configure do |config|
+  config.table_load_order = ["item_masters"]
 end
 ```
 almost case you should not set this value.
