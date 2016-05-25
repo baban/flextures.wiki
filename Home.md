@@ -3,6 +3,7 @@
 ## English Document
 * [[Getting Started]]
 * [[rake command option]]
+* [[enable file type]]
 * [[UnitTestSupport]]
 * [[FactoryFilter]]
 * [[Configuration file]]
