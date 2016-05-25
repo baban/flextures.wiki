@@ -1,7 +1,6 @@
 # Unit test supportの説明
 
-flexturesはRspecやShoulda等のユニットテストツールから、データを呼び出すための関数を用意しています
-(minitestは将来対応予定)
+flexturesはRspecやminitest等のユニットテストツールから、データを呼び出すための関数を用意しています
 
 ## Rspecの場合
 
@@ -36,10 +35,9 @@ Rspecの場合は通常のfixtureと同じようにflexturesの名前でデー�
   flextures( { unfilter: true }, :users )
 ```
 
-## Shoulda Support
+## minitest Support
 
-shouldaを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
-ただしcontextの内側に書かないと現在は呼び出しできません
+minitestを利用した場合も呼び出し方は同じでflextures関数にテーブルの名前を指定してやるだけです
 
 ```ruby
 class LoadTest < Test::Unit::TestCase
