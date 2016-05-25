@@ -1,12 +1,12 @@
 Document is now translating please wait....
 
-configuration file is written in "config/flextures.config.rb" 
+In `config/initializers/flextures.rb`, configuration file is exist.
 
 ```ruby
-module Flextures
-  # data dump directory change "spec/fixtures/" to "test/fixtures/" 
-  Config.fixture_load_directory = "test/fixtures/"
-  Config.fixture_dump_directory = "test/fixtures/"
+Flextures::Configuration.configure do |config|
+  # Load and dump directory change "spec/fixtures/" to "test/fixtures/"
+  config.load_directory = "test/fixtures/"
+  config.dump_directory = "test/fixtures/"
 end
 ```
 
