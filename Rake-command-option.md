@@ -33,7 +33,7 @@ other options ...
  FORMAT  | set file format (csv or yml)
  FIXTUES | set file name
  FILE    | set file name(same FIXTURES option)
- OPTION  | oteher options
+ OPTION  | other options
  PLUS    | add column name
  MINUS   | load or dump columns delete
  T       | alias of TABlE option
